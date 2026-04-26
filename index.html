@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clicker Master</title>
+    <style>
+        /* Базовые стили */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+
+        /* Главный экран */
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+            width: 100%;
+        }
+
+        .title {
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Кнопка скачивания */
+        .download-btn {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #000000;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 18px 50px;
+            border-radius: 50px;
+            border: 2px solid #ffffff;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .download-btn:hover {
+            background-color: #000000;
+            color: #ffffff;
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Карточки секций */
+        .section-card {
+            background: #111111;
+            border: 1px solid #333333;
+            border-radius: 16px;
+            padding: 30px;
+            width: 100%;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            border-color: #666666;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* Топ мира */
+        .leaderboard {
+            list-style: none;
+        }
+
+        .leaderboard li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #222;
+            font-size: 1.2rem;
+        }
+
+        .leaderboard li:last-child {
+            border-bottom: none;
+        }
+
+        .rank-1 { color: #ffffff; font-weight: bold; font-size: 1.4rem; }
+        .rank-2 { color: #cccccc; font-weight: bold; }
+        .rank-3 { color: #999999; font-weight: bold; }
+
+        /* Советы */
+        .tips-list {
+            padding-left: 20px;
+        }
+
+        .tips-list li {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: #dddddd;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header class="hero animate">
+            <h1 class="title">Clicker Master</h1>
+            <a href="ClickerMaster.apk" download="ClickerMaster.apk" class="download-btn">Скачать APK</a>
+        </header>
+
+        <div class="section-card animate delay-1">
+            <h2 class="section-title">Об игре</h2>
+            <p><strong>Clicker Master</strong> — это чистый хардкор для твоих пальцев. Никакой прокачки, никаких сложных механик и отвлекающих деталей. Только ты, экран и бесконечные клики. Зарабатывай миллионы очков на чистой выносливости и докажи, что именно твои пальцы самые быстрые на планете. Минималистичный черно-белый дизайн — ничто не будет отвлекать от главного.</p>
+        </div>
+
+        <div class="section-card animate delay-2">
+            <h2 class="section-title">Топ мира</h2>
+            <ul class="leaderboard">
+                <li class="rank-1"><span>1. (Ник скрыт)</span> <span>(секрет)</span></li>
+                <li class="rank-2"><span>2. (Ник скрыт)</span> <span>(секрет)</span></li>
+                <li class="rank-3"><span>3. (Ник скрыт) </span> <span>(секрет)</span></li>
+                <li><span>4. (Ник скрыт)</span> <span>(секрет)</span></li>
+                <li><span>5. Ты?</span> <span>0</span></li>
+            </ul>
+        </div>
+
+        <div class="section-card animate delay-3">
+            <h2 class="section-title">Советы от безделья</h2>
+            <ul class="tips-list">
+                <li>Если устал указательный палец, вспомни, что у тебя есть еще девять.</li>
+                <li>Кликать под ритмичную музыку на 15% эффективнее (научно не доказано, но звучит круто).</li>
+                <li>Если совсем скучно, закрой глаза и представляй, что каждый клик — это один доллар на твоем банковском счету.</li>
+                <li>Соревнуйся с котом. Если кот победит — отдай ему телефон.</li>
+            </ul>
+        </div>
+
+        <footer class="animate delay-4">
+            <p>© 2026 Clicker Master. Все права защищены. Кликай с умом.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
